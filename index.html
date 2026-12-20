@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roekoe: zie waar je in de buurt goed kunt vogelen</title>
+<meta name="claude:search" content="Aanmeldpagina van Roekoe, een gratis vogelapp voor Nederland: één scherm met een mailveld voor de wachtlijst tot de lancering op 1 maart 2027, naast een slider met vijf schermen uit de app. Blauw en oranje.">
+<meta name="description" content="Roekoe is de gratis vogelapp voor Nederland. Je ziet waar je in de buurt goed kunt vogelen en welke vogels je daar kunt zien. Vanaf 1 maart 2027. Meld je aan voor de wachtlijst.">
+<meta property="og:title" content="Roekoe: zie waar je in de buurt goed kunt vogelen">
+<meta property="og:description" content="De gratis vogelapp voor Nederland. Vanaf 1 maart 2027.">
+<meta property="og:image" content="img/blauwborst.webp">
+<meta property="og:locale" content="nl_NL">
+<meta name="theme-color" content="#F3F4F8">
+<link rel="icon" href="img/duifje.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Roekoe","operatingSystem":"iOS, Android, web","applicationCategory":"EducationalApplication","inLanguage":"nl","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Gratis vogelapp voor Nederland: zie waar je in de buurt goed kunt vogelen en welke vogels je daar kunt zien."}
+</script>
+</head>
+<body>
+<header class="kop">
+  <div class="wrap">
+    <a class="woord" href="index.html" aria-label="Roekoe, naar de startpagina">roekoe<img src="img/duifje.svg" alt=""></a>
+  </div>
+</header>
+
+<main class="een">
+  <div class="wrap">
+    <div>
+      <h1><span class="voorkop">Roekoe gaat live op 1 maart.</span> <span class="blauw">Meld je aan voor de wachtlijst.</span></h1>
+      <p class="lead">We houden je op de hoogte tot Roekoe live gaat.</p>
+      <form class="lijst" id="lijst" novalidate>
+        <label class="veld" for="mail1">Je mailadres</label>
+        <div class="rij">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="valkuil">
+          <input id="mail1" type="email" name="mail" autocomplete="email" required placeholder="naam@voorbeeld.nl">
+          <button class="knop" type="submit">Aanmelden</button>
+        </div>
+        <p class="fout" role="alert"></p>
+        <p class="klein">Gratis, en afmelden kan altijd.</p>
+      </form>
+    </div>
+    <section class="slider" aria-roledescription="carrousel" aria-label="Zo ziet Roekoe eruit">
+      <div class="dias" tabindex="0">
+        <figure class="dia" id="dia1" aria-label="1 van 5"><div class="tel"><img src="img/scherm-start.webp" width="780" height="1688" alt="De startpagina met de kaart van vogelgebieden in Nederland"></div><figcaption>Vogelgebieden om je heen</figcaption></figure>
+        <figure class="dia" id="dia2" aria-label="2 van 5"><div class="tel"><img src="img/scherm-kansen.webp" width="780" height="1688" alt="Lijst met vogels in de Amsterdamse Waterleidingduinen, kuifeend 92% grote kans bovenaan" loading="lazy"></div><figcaption>Welke vogels er nu zitten</figcaption></figure>
+        <figure class="dia" id="dia3" aria-label="3 van 5"><div class="tel"><img src="img/scherm-herken.webp" width="780" height="1688" alt="Herkennen op geluid, op foto of door te beschrijven wat je zag" loading="lazy"></div><figcaption>Herken wat je ziet en hoort</figcaption></figure>
+        <figure class="dia" id="dia4" aria-label="4 van 5"><div class="tel"><img src="img/scherm-daglijst.webp" width="780" height="1688" alt="Daglijst met 7 vogelsoorten en plusknoppen" loading="lazy"></div><figcaption>Tel wat je ziet in je daglijst</figcaption></figure>
+        <figure class="dia" id="dia5" aria-label="5 van 5"><div class="tel"><img src="img/scherm-feitjes.webp" width="780" height="1688" alt="Feitjes over de groene specht" loading="lazy"></div><figcaption>Feitjes om door te vertellen</figcaption></figure>
+      </div>
+      <div class="bediening">
+        <button type="button" class="pijl" data-r="-1" aria-label="Vorige">&#8249;</button>
+        <div class="stippen"><button type="button" class="stip" aria-label="Scherm 1: Vogelgebieden om je heen" aria-current="true"></button><button type="button" class="stip" aria-label="Scherm 2: Welke vogels er nu zitten"></button><button type="button" class="stip" aria-label="Scherm 3: Herken wat je ziet en hoort"></button><button type="button" class="stip" aria-label="Scherm 4: Tel wat je ziet in je daglijst"></button><button type="button" class="stip" aria-label="Scherm 5: Feitjes om door te vertellen"></button></div>
+        <button type="button" class="pijl" data-r="1" aria-label="Volgende">&#8250;</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="woord" href="index.html" aria-label="Roekoe">roekoe<img src="img/duifje.svg" alt=""></a>
+    <nav aria-label="Voet">
+      <a href="privacy/index.html">Privacy</a>
+      <a href="https://www.instagram.com/roekoeapp/">Instagram</a>
+      <a href="mailto:hallo@roekoeapp.nl">hallo@roekoeapp.nl</a>
+    </nav>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
