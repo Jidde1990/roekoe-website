@@ -239,13 +239,13 @@ p, li, dd, .lead { text-wrap: pretty; }
 .een h1 .blauw { display: block; }
 /* titel variant B, akkoord Jidde 20 dec 16:17 */
 .een h1 .voorkop { background: none; box-shadow: none; padding: 0; border-radius: 0; font-size: clamp(24px, 2.4vw, 30px); font-weight: 800; letter-spacing: -.01em; margin-bottom: 6px; color: var(--inkt); }
-.een h1::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--blauw); margin-bottom: 18px; }
+.een h1::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--oranje); margin-bottom: 18px; }
 
 /* pagina "Gelukt, je staat erop" (20 dec) */
 .gelukt { padding: 24px 0 72px; }
 .gelukt .wrap { max-width: 640px; }
 .gelukt h1 { font-size: clamp(40px, 6vw, 60px); margin-bottom: 14px; }
-.gelukt h1::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--blauw); margin-bottom: 18px; }
+.gelukt h1::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--oranje); margin-bottom: 18px; }
 .gelukt h1 .voorkop { display: block; font-size: clamp(24px, 2.4vw, 30px); font-weight: 800; letter-spacing: -.01em; margin-bottom: 6px; color: var(--inkt); }
 .gelukt h1 .blauw { display: block; }
 .test { margin-top: 32px; background: var(--wit); border-radius: var(--r); padding: 24px 22px 20px; box-shadow: 0 6px 30px rgba(22,26,58,.07); }
