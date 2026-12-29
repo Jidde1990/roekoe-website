@@ -6,6 +6,13 @@ const WACHTLIJST_URL = /roekoeapp\.nl$/.test(location.hostname) || /[?&]echt=1/.
 const rpc = (f, t) => fetch(SUPABASE + '/rest/v1/rpc/' + f, { method: 'POST', headers: { apikey: SLEUTEL, 'Content-Type': 'application/json' }, body: JSON.stringify({ t }) })
   .then(r => r.ok ? r.json() : false).catch(() => false);
 document.querySelectorAll('form.lijst').forEach(f => {
+  // Telefoonvraag: op een telefoon vooraf aangevinkt, op een laptop pas Aanmelden na een keuze.
+  const tels = [...f.querySelectorAll('input[name=telefoon]')], ua = navigator.userAgent;
+  const vooraf = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone' : /Android/.test(ua) ? 'android' : '';
+  tels.forEach(t => { if (t.value === vooraf) t.checked = true; });
+  const telKeus = () => tels.find(t => t.checked)?.value || '';
+  const telKnop = f.querySelector('button');
+  if (tels.length) { const zet = () => { telKnop.disabled = !telKeus(); }; zet(); tels.forEach(t => t.addEventListener('change', zet)); }
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const mail = f.querySelector('input[type=email]'), knop = f.querySelector('button'), fout = f.querySelector('.fout');
@@ -16,7 +23,7 @@ document.querySelectorAll('form.lijst').forEach(f => {
     knop.disabled = true; const oud = knop.textContent; knop.textContent = 'Even geduld…';
     try {
       if (WACHTLIJST_URL) {
-        const r = await fetch(WACHTLIJST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mail: mail.value.trim(), bron, website: valkuil }) });
+        const r = await fetch(WACHTLIJST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mail: mail.value.trim(), bron, website: valkuil, ...(telKeus() ? { telefoon: telKeus() } : {}) }) });
         if (!r.ok) throw new Error(r.status);
       }
       try { sessionStorage.setItem('roekoe.mail', mail.value.trim()); } catch (e) {}
