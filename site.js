@@ -81,6 +81,7 @@ if (testja) {
       '<h1><span class="voorkop">Dat lukte niet.</span> <span class="blauw">Deze link werkt niet meer.</span></h1>' +
       '<p class="lead">Meld je opnieuw aan, dan sturen we je een nieuwe mail.</p><p><a class="knop" href="index.html">Opnieuw aanmelden</a></p>';
   });
+  if (location.hash === '#testen' || p.get('t') && /#testen$/.test(performance.getEntriesByType('navigation')[0]?.name || '')) addEventListener('load', () => s.scrollIntoView());
   testja.addEventListener('click', async () => {
     if (!token) { toon(); return; } // proefversie zonder link uit de mail
     testja.disabled = true; const oud = testja.textContent; testja.textContent = 'Even geduld…';
@@ -89,3 +90,18 @@ if (testja) {
     else { testja.disabled = false; testja.textContent = oud; const k = s.querySelector('.klein'); k.textContent = 'Dat lukte niet. Probeer het zo nog eens, of mail naar hallo@roekoeapp.nl.'; }
   });
 }
+
+// Afmeldpagina: pas afmelden na een tik, want mailprogramma's openen links soms zelf al om ze te controleren.
+const afmeld = document.getElementById('afmeld');
+if (afmeld) {
+  const token = new URLSearchParams(location.search).get('t'), k = afmeld.parentElement.querySelector('.klein');
+  history.replaceState(null, '', location.pathname);
+  afmeld.addEventListener('click', async () => {
+    afmeld.disabled = true; afmeld.textContent = 'Even geduld…';
+    if (token && await rpc('wachtlijst_afmelden', token) === true) {
+      document.querySelector('.gelukt .wrap').innerHTML = '<h1><span class="voorkop">Gelukt.</span> <span class="blauw">Je bent afgemeld.</span></h1><p class="lead">Je krijgt geen mails meer van Roekoe.</p>';
+    } else { afmeld.disabled = false; afmeld.textContent = 'Meld me af'; k.textContent = 'Dat lukte niet. Mail naar hallo@roekoeapp.nl, dan doen wij het voor je.'; }
+  });
+}
+// Testpagina: het geheim uit de maillink hoort niet in de adresbalk te blijven staan.
+if (!testja && !afmeld && /[?&]t=/.test(location.search)) history.replaceState(null, '', location.pathname);
