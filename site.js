@@ -4,7 +4,7 @@ const SUPABASE = 'https://gksfwizfielifaarhibg.supabase.co';
 const SLEUTEL = 'sb_publishable_k5mtASybft9En6niSnO5fQ_aw_oOmGw'; // openbare sleutel, mag in de site staan
 const WACHTLIJST_URL = /roekoeapp\.nl$/.test(location.hostname) || /[?&]echt=1/.test(location.search) ? SUPABASE + '/functions/v1/wachtlijst' : '';
 const rpc = (f, t) => fetch(SUPABASE + '/rest/v1/rpc/' + f, { method: 'POST', headers: { apikey: SLEUTEL, 'Content-Type': 'application/json' }, body: JSON.stringify({ t }) })
-  .then(r => r.ok ? r.json() : false).catch(() => false);
+  .then(r => r.ok ? r.json() : null).catch(() => null); // null = niet gelukt (bv. slecht bereik), false = link onbekend
 document.querySelectorAll('form.lijst').forEach(f => {
   // Telefoonvraag: op een telefoon vooraf aangevinkt, op een laptop pas Aanmelden na een keuze.
   const tels = [...f.querySelectorAll('input[name=telefoon]')], ua = navigator.userAgent;
@@ -77,6 +77,9 @@ if (testja) {
     s.querySelector('.testok').hidden = false;
   };
   if (p.get('t')) rpc('wachtlijst_bevestig', token).then(ok => {
+    if (ok === null) document.querySelector('.gelukt .wrap').innerHTML =
+      '<h1><span class="voorkop">Het lukt even niet.</span> <span class="blauw">Probeer het zo nog eens.</span></h1>' +
+      '<p><a class="knop" href="' + location.pathname + '?t=' + encodeURIComponent(token) + '">Probeer het opnieuw</a></p>';
     if (ok === false) document.querySelector('.gelukt .wrap').innerHTML =
       '<h1><span class="voorkop">Dat lukte niet.</span> <span class="blauw">Deze link werkt niet meer.</span></h1>' +
       '<p class="lead">Meld je opnieuw aan, dan sturen we je een nieuwe mail.</p><p><a class="knop" href="index.html">Opnieuw aanmelden</a></p>';
