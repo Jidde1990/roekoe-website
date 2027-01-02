@@ -21,6 +21,16 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<style>
+/* Kleinere tekst, zodat het filmpje hoog in beeld staat (Jidde 2 jan 2027) */
+.film { padding-top: 8px; }
+.film h1 { font-size: clamp(22px, 7.2vw, 34px); margin-bottom: 8px; }
+.film h1::before { margin-bottom: 12px; }
+.film h1 .voorkop { font-size: 18px; margin-bottom: 2px; }
+.film .lead { font-size: 16px; line-height: 1.45; margin: 0 0 6px; }
+.film .lead .zin { display: inline; }
+.film video { margin: 14px 0 22px; }
+</style>
 </head>
 <body>
 <header class="kop">
