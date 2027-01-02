@@ -21,6 +21,22 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<style>
+.scherm { max-width: 440px; margin: 0 0 20px; background: #FFE9A8; color: var(--inkt); border-radius: var(--r); padding: 22px 20px; scroll-margin-top: 16px; }
+.scherm h2 { font-size: 23px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+.scherm p { margin: 0 0 14px; }
+.scherm input { position: absolute; opacity: 0; pointer-events: none; }
+.scherm .keus { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: rgba(22,26,58,.1); border-radius: 999px; margin-bottom: 16px; }
+.scherm label { text-align: center; font-weight: 700; padding: 10px; border-radius: 999px; cursor: pointer; }
+#tel-i:checked ~ .keus label:first-child, #tel-a:checked ~ .keus label:last-child { background: #fff; }
+#tel-i:focus-visible ~ .keus label:first-child, #tel-a:focus-visible ~ .keus label:last-child { outline: 3px solid var(--blauw); }
+.scherm ol { margin: 0; padding: 0; list-style: none; counter-reset: stap; display: grid; gap: 12px; }
+.scherm li { counter-increment: stap; position: relative; padding-left: 40px; line-height: 1.45; min-height: 28px; }
+.scherm li::before { content: counter(stap); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 50%; background: var(--inkt); color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center; }
+.scherm svg { width: 22px; height: 22px; vertical-align: -4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#tel-i:checked ~ .android, #tel-a:checked ~ .iphone { display: none; }
+.film .wrap > .knop { max-width: 440px; }
+</style>
 </head>
 <body>
 <header class="kop">
@@ -32,10 +48,38 @@
   <div class="wrap">
     <h1><span class="voorkop">Wat leuk dat je meetest.</span> <span class="blauw">Kijk eerst even dit filmpje.</span></h1>
     <video controls playsinline preload="metadata" poster="img/filmpje-testen-poster.jpg" src="film/testen.mp4?v=2"></video>
+    <section class="scherm" id="beginscherm" aria-labelledby="schermkop">
+      <h2 id="schermkop">Vergeet niet Roekoe op je beginscherm te zetten</h2>
+      <p>Dan opent hij als een gewone app. Zo doe je dat:</p>
+      <input type="radio" name="tel" id="tel-i" checked><input type="radio" name="tel" id="tel-a">
+      <div class="keus"><label for="tel-i">iPhone</label><label for="tel-a">Android</label></div>
+      <ol class="iphone">
+        <li>Open Roekoe met de knop hieronder, in Safari.</li>
+        <li>Tik onderin op het deel-icoon <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7.5 10.5H6A1.5 1.5 0 0 0 4.5 12v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/></svg></li>
+        <li>Tik op "Toon meer" om alle deelopties te zien.</li>
+        <li>Kies "Zet op beginscherm" en tik op Voeg toe.</li>
+      </ol>
+      <ol class="android">
+        <li>Open Roekoe met de knop hieronder, in Chrome.</li>
+        <li>Tik rechtsboven op de drie puntjes.</li>
+        <li>Kies "Toevoegen aan startscherm" en tik op Toevoegen.</li>
+      </ol>
+    </section>
     <a class="knop" href="/open/">Open Roekoe</a>
-    <p class="klein">In de mail staat hoe je Roekoe op je beginscherm zet.</p>
+    <p class="klein">Deze uitleg staat ook in je mail.</p>
   </div>
 </main>
 <script src="site.js"></script>
+<script>
+if (/Android/.test(navigator.userAgent)) document.getElementById('tel-a').checked = true;
+// Chrome op de iPhone (daar opent Gmail links vaak in): het deel-icoon staat bovenin.
+if (/CriOS/.test(navigator.userAgent)) { const [a, b] = document.querySelectorAll('.iphone li'); a.textContent = 'Open Roekoe met de knop hieronder.'; b.firstChild.textContent = 'Tik bovenin op het deel-icoon '; }
+// Filmpje afgelopen: volledig scherm dicht en de uitleg in beeld, zodat niemand die overslaat.
+document.querySelector('video').addEventListener('ended', e => {
+  const v = e.target;
+  if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen(); else if (document.fullscreenElement) document.exitFullscreen();
+  setTimeout(() => document.getElementById('beginscherm').scrollIntoView({ behavior: 'smooth' }), 400);
+});
+</script>
 </body>
 </html>
