@@ -59,9 +59,9 @@ document.querySelectorAll('h1,h2,h3,p,li,dd,figcaption,summary,.stappen span').f
   if (i > 0) laatste.nodeValue = t.slice(0, i) + '\u00a0' + t.slice(i + 1) + laatste.nodeValue.slice(t.length);
 });
 
-// Bedankpagina: laat zien naar welk adres de mail ging.
+// Bedankpagina: laat zien naar welk adres de mail ging. Bij Microsoft-adressen ook waar hij vaak belandt (2 jan 2027: alles in Ongewenste e-mail).
 const adres = document.getElementById('adres');
-if (adres) { try { const m = sessionStorage.getItem('roekoe.mail'); if (m) { adres.textContent = m; adres.parentElement.hidden = false; } } catch (e) {} }
+if (adres) { try { const m = sessionStorage.getItem('roekoe.mail'); if (m) { adres.textContent = m; adres.parentElement.hidden = false; document.getElementById('outlook').hidden = !/@(hotmail|outlook|live|msn)\.[a-z.]+$/i.test(m); } } catch (e) {} }
 
 
 // Gelukt-pagina: de link uit de bevestigingsmail (?t=token) bevestigt de aanmelding; daarna kan je je als tester aanmelden.
