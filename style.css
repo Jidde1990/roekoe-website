@@ -273,6 +273,8 @@ p, li, dd, .lead { text-wrap: pretty; }
 .test ul.punten li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; line-height: 1.45; color: var(--tekst); }
 .test ul.punten li::before { content: ""; flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: var(--blauwlicht) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='%235466E8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
 .testok strong { display: block; font-size: 20px; margin-bottom: 4px; }
+.testok { flex-wrap: wrap; } .testok p:first-child { flex: 1 1 0; min-width: 0; }
+.testok .spam { flex: 1 1 100%; background: #FFE9A8; color: var(--inkt); border-radius: 16px; padding: 12px 16px; }
 .valkuil { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .knop:disabled { opacity: .5; cursor: not-allowed; }
 
