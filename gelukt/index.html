@@ -28,10 +28,12 @@
     <a class="woord" href="index.html" aria-label="Roekoe, naar de startpagina">roekoe<img src="img/duifje.svg" alt=""></a>
   </div>
 </header>
-<main class="gelukt">
+<main class="gelukt film">
   <div class="wrap">
     <h1><span class="voorkop">Gelukt.</span> <span class="blauw">Je staat op de wachtlijst.</span></h1>
     <p class="lead"><span class="zin">Op 1 maart gaat Roekoe live.</span> <span class="zin">Tot die tijd houden we je op de hoogte.</span></p>
+    <p class="lead">In dit filmpje vertelt Jidde je meer over Roekoe en wat je ervan kan verwachten.</p>
+    <video controls playsinline preload="metadata" poster="img/filmpje-welkom-poster.jpg?v=2" src="film/welkom.mp4?v=2"></video>
 
     <section class="test" aria-labelledby="testkop">
       <p class="groep">Testgroep · vanaf januari</p>
@@ -51,5 +53,13 @@
   </div>
 </main>
 <script src="site.js"></script>
+<script>
+// Filmpje afgelopen: volledig scherm dicht en het blok over meetesten in beeld.
+document.querySelector('video').addEventListener('ended', e => {
+  const v = e.target;
+  if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen(); else if (document.fullscreenElement) document.exitFullscreen();
+  setTimeout(() => document.querySelector('.test').scrollIntoView({ behavior: 'smooth' }), 400);
+});
+</script>
 </body>
 </html>
